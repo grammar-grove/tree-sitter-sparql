@@ -1,0 +1,83 @@
+==========
+Built-in names and booleans in any case
+==========
+
+SELECT * { FILTER(ISIRI(?a) || SAMETERM(?a, TRUE) || isblank(False)) }
+
+---
+
+(unit
+  (select_query
+    (select_clause)
+    (where_clause
+      (group_graph_pattern
+        (filter
+          (bracketted_expression
+            (binary_expression
+              (binary_expression
+                (build_in_function
+                  (bracketted_expression
+                    (var)))
+                (build_in_function
+                  (var)
+                  (boolean_literal)))
+              (build_in_function
+                (bracketted_expression
+                  (boolean_literal))))))))))
+
+==========
+Code point escapes and group_concat in lower case
+==========
+
+SELECT (group_concat(?a; separator="\u0020") AS ?b) { <http://example.org/\u00E9> ?p ?a }
+
+---
+
+(unit
+  (select_query
+    (select_clause
+      (aggregate
+        (var)
+        (string
+          (echar)))
+      bound_variable: (var))
+    (where_clause
+      (group_graph_pattern
+        (triples_block
+          (triples_same_subject
+            subject: (iri_reference)
+            (property_list
+              (property
+                (var)
+                (object_list
+                  (var))))))))))
+
+==========
+Local names that start with a colon
+==========
+
+SELECT * { :: z:: :b }
+
+---
+
+(unit
+  (select_query
+    (select_clause)
+    (where_clause
+      (group_graph_pattern
+        (triples_block
+          (triples_same_subject
+            subject: (prefixed_name
+              (namespace)
+              (pn_local))
+            (property_list
+              (property
+                (path_element
+                  (prefixed_name
+                    (namespace
+                      (pn_prefix))
+                    (pn_local)))
+                (object_list
+                  (prefixed_name
+                    (namespace)
+                    (pn_local)))))))))))

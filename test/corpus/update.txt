@@ -58,3 +58,31 @@ LOAD :foo INTO GRAPH :bar
   (load
     (prefixed_name (namespace) (pn_local))
     (graph_ref (prefixed_name (namespace) (pn_local)))))
+
+==================================
+Trailing semicolon after an operation
+==================================
+
+LOAD <remote> INTO GRAPH <g> ;
+
+---
+
+(unit
+  (load
+    (iri_reference)
+    (graph_ref
+      (iri_reference))))
+
+==================================
+Update request holding only a prologue
+==================================
+
+PREFIX : <http://example.org/>
+
+---
+
+(unit
+  (prologue
+    (prefix_declaration
+      (namespace)
+      (iri_reference))))
