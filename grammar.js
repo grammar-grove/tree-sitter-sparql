@@ -58,17 +58,86 @@ const PN_LOCAL_ESC = [
   "%",
 ].map((char) => "\\" + char);
 
-String.prototype.toCaseInsensitiv = function () {
-  return alias(
-    token(
-      new RegExp(
-        this.split("")
-          .map((letter) => `[${letter.toUpperCase()}${letter.toLowerCase()}]`)
-          .join(""),
-      ),
+// Each of these is followed by `(`, `{` or `EXISTS`, never by `:`.
+const BUILT_IN_NAMES = [
+  "ABS",
+  "ASC",
+  "AVG",
+  "BNODE",
+  "BOUND",
+  "CEIL",
+  "COALESCE",
+  "CONCAT",
+  "CONTAINS",
+  "COUNT",
+  "DATATYPE",
+  "DAY",
+  "DESC",
+  "ENCODE_FOR_URI",
+  "EXISTS",
+  "FLOOR",
+  "GROUP_CONCAT",
+  "HOURS",
+  "IF",
+  "IRI",
+  "isBLANK",
+  "isIRI",
+  "isLITERAL",
+  "isNUMERIC",
+  "isURI",
+  "LANG",
+  "LANGMATCHES",
+  "LCASE",
+  "MAX",
+  "MD5",
+  "MIN",
+  "MINUTES",
+  "MONTH",
+  "NOT",
+  "NOW",
+  "RAND",
+  "REGEX",
+  "REPLACE",
+  "ROUND",
+  "SAMPLE",
+  "sameTerm",
+  "SECONDS",
+  "SHA1",
+  "SHA256",
+  "SHA384",
+  "SHA512",
+  "STR",
+  "STRAFTER",
+  "STRBEFORE",
+  "STRDT",
+  "STRENDS",
+  "STRLANG",
+  "STRLEN",
+  "STRSTARTS",
+  "STRUUID",
+  "SUBSTR",
+  "SUM",
+  "TIMEZONE",
+  "TZ",
+  "UCASE",
+  "URI",
+  "UUID",
+  "YEAR",
+];
+
+function anyCase(word) {
+  return token(
+    new RegExp(
+      word
+        .split("")
+        .map((letter) => `[${letter.toUpperCase()}${letter.toLowerCase()}]`)
+        .join(""),
     ),
-    this,
   );
+}
+
+String.prototype.toCaseInsensitiv = function () {
+  return alias(anyCase(this), this);
 };
 
 module.exports = grammar({
@@ -789,7 +858,10 @@ module.exports = grammar({
       seq("<", token.immediate(/([^<>"{}|^`\\\x00-\x20]|\\u[0-9A-Fa-f]{4}|\\U[0-9A-Fa-f]{8})*/), token.immediate(">")),
 
     // [140]
-    namespace: ($) => seq(optional($.pn_prefix), ":"),
+    // A prefix may be spelled like a built-in name, such as `str:` or `year:`. The keyword wins the lexer wherever both
+    // are valid, so it is accepted as a prefix too.
+    namespace: ($) =>
+      seq(optional(choice($.pn_prefix, ...BUILT_IN_NAMES.map((name) => alias(anyCase(name), $.pn_prefix)))), ":"),
 
     // [142]
     blank_node_label: ($) =>

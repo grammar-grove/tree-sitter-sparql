@@ -81,3 +81,49 @@ SELECT * { :: z:: :b }
                   (prefixed_name
                     (namespace)
                     (pn_local)))))))))))
+
+====================================
+Prefixes spelled like built-in names
+====================================
+
+SELECT * { year:a ?p ?o FILTER(str:f(?o) = lang:en && ?o != year:b) }
+
+---
+
+(unit
+  (select_query
+    (select_clause)
+    (where_clause
+      (group_graph_pattern
+        (triples_block
+          (triples_same_subject
+            subject: (prefixed_name
+              (namespace
+                (pn_prefix))
+              (pn_local))
+            (property_list
+              (property
+                (var)
+                (object_list
+                  (var))))))
+        (filter
+          (bracketted_expression
+            (binary_expression
+              (binary_expression
+                (function_call
+                  identifier: (prefixed_name
+                    (namespace
+                      (pn_prefix))
+                    (pn_local))
+                  (arg_list
+                    (var)))
+                (prefixed_name
+                  (namespace
+                    (pn_prefix))
+                  (pn_local)))
+              (binary_expression
+                (var)
+                (prefixed_name
+                  (namespace
+                    (pn_prefix))
+                  (pn_local))))))))))

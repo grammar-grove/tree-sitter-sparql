@@ -5926,8 +5926,769 @@
           "type": "CHOICE",
           "members": [
             {
-              "type": "SYMBOL",
-              "name": "pn_prefix"
+              "type": "CHOICE",
+              "members": [
+                {
+                  "type": "SYMBOL",
+                  "name": "pn_prefix"
+                },
+                {
+                  "type": "ALIAS",
+                  "content": {
+                    "type": "TOKEN",
+                    "content": {
+                      "type": "PATTERN",
+                      "value": "[Aa][Bb][Ss]"
+                    }
+                  },
+                  "named": true,
+                  "value": "pn_prefix"
+                },
+                {
+                  "type": "ALIAS",
+                  "content": {
+                    "type": "TOKEN",
+                    "content": {
+                      "type": "PATTERN",
+                      "value": "[Aa][Ss][Cc]"
+                    }
+                  },
+                  "named": true,
+                  "value": "pn_prefix"
+                },
+                {
+                  "type": "ALIAS",
+                  "content": {
+                    "type": "TOKEN",
+                    "content": {
+                      "type": "PATTERN",
+                      "value": "[Aa][Vv][Gg]"
+                    }
+                  },
+                  "named": true,
+                  "value": "pn_prefix"
+                },
+                {
+                  "type": "ALIAS",
+                  "content": {
+                    "type": "TOKEN",
+                    "content": {
+                      "type": "PATTERN",
+                      "value": "[Bb][Nn][Oo][Dd][Ee]"
+                    }
+                  },
+                  "named": true,
+                  "value": "pn_prefix"
+                },
+                {
+                  "type": "ALIAS",
+                  "content": {
+                    "type": "TOKEN",
+                    "content": {
+                      "type": "PATTERN",
+                      "value": "[Bb][Oo][Uu][Nn][Dd]"
+                    }
+                  },
+                  "named": true,
+                  "value": "pn_prefix"
+                },
+                {
+                  "type": "ALIAS",
+                  "content": {
+                    "type": "TOKEN",
+                    "content": {
+                      "type": "PATTERN",
+                      "value": "[Cc][Ee][Ii][Ll]"
+                    }
+                  },
+                  "named": true,
+                  "value": "pn_prefix"
+                },
+                {
+                  "type": "ALIAS",
+                  "content": {
+                    "type": "TOKEN",
+                    "content": {
+                      "type": "PATTERN",
+                      "value": "[Cc][Oo][Aa][Ll][Ee][Ss][Cc][Ee]"
+                    }
+                  },
+                  "named": true,
+                  "value": "pn_prefix"
+                },
+                {
+                  "type": "ALIAS",
+                  "content": {
+                    "type": "TOKEN",
+                    "content": {
+                      "type": "PATTERN",
+                      "value": "[Cc][Oo][Nn][Cc][Aa][Tt]"
+                    }
+                  },
+                  "named": true,
+                  "value": "pn_prefix"
+                },
+                {
+                  "type": "ALIAS",
+                  "content": {
+                    "type": "TOKEN",
+                    "content": {
+                      "type": "PATTERN",
+                      "value": "[Cc][Oo][Nn][Tt][Aa][Ii][Nn][Ss]"
+                    }
+                  },
+                  "named": true,
+                  "value": "pn_prefix"
+                },
+                {
+                  "type": "ALIAS",
+                  "content": {
+                    "type": "TOKEN",
+                    "content": {
+                      "type": "PATTERN",
+                      "value": "[Cc][Oo][Uu][Nn][Tt]"
+                    }
+                  },
+                  "named": true,
+                  "value": "pn_prefix"
+                },
+                {
+                  "type": "ALIAS",
+                  "content": {
+                    "type": "TOKEN",
+                    "content": {
+                      "type": "PATTERN",
+                      "value": "[Dd][Aa][Tt][Aa][Tt][Yy][Pp][Ee]"
+                    }
+                  },
+                  "named": true,
+                  "value": "pn_prefix"
+                },
+                {
+                  "type": "ALIAS",
+                  "content": {
+                    "type": "TOKEN",
+                    "content": {
+                      "type": "PATTERN",
+                      "value": "[Dd][Aa][Yy]"
+                    }
+                  },
+                  "named": true,
+                  "value": "pn_prefix"
+                },
+                {
+                  "type": "ALIAS",
+                  "content": {
+                    "type": "TOKEN",
+                    "content": {
+                      "type": "PATTERN",
+                      "value": "[Dd][Ee][Ss][Cc]"
+                    }
+                  },
+                  "named": true,
+                  "value": "pn_prefix"
+                },
+                {
+                  "type": "ALIAS",
+                  "content": {
+                    "type": "TOKEN",
+                    "content": {
+                      "type": "PATTERN",
+                      "value": "[Ee][Nn][Cc][Oo][Dd][Ee][__][Ff][Oo][Rr][__][Uu][Rr][Ii]"
+                    }
+                  },
+                  "named": true,
+                  "value": "pn_prefix"
+                },
+                {
+                  "type": "ALIAS",
+                  "content": {
+                    "type": "TOKEN",
+                    "content": {
+                      "type": "PATTERN",
+                      "value": "[Ee][Xx][Ii][Ss][Tt][Ss]"
+                    }
+                  },
+                  "named": true,
+                  "value": "pn_prefix"
+                },
+                {
+                  "type": "ALIAS",
+                  "content": {
+                    "type": "TOKEN",
+                    "content": {
+                      "type": "PATTERN",
+                      "value": "[Ff][Ll][Oo][Oo][Rr]"
+                    }
+                  },
+                  "named": true,
+                  "value": "pn_prefix"
+                },
+                {
+                  "type": "ALIAS",
+                  "content": {
+                    "type": "TOKEN",
+                    "content": {
+                      "type": "PATTERN",
+                      "value": "[Gg][Rr][Oo][Uu][Pp][__][Cc][Oo][Nn][Cc][Aa][Tt]"
+                    }
+                  },
+                  "named": true,
+                  "value": "pn_prefix"
+                },
+                {
+                  "type": "ALIAS",
+                  "content": {
+                    "type": "TOKEN",
+                    "content": {
+                      "type": "PATTERN",
+                      "value": "[Hh][Oo][Uu][Rr][Ss]"
+                    }
+                  },
+                  "named": true,
+                  "value": "pn_prefix"
+                },
+                {
+                  "type": "ALIAS",
+                  "content": {
+                    "type": "TOKEN",
+                    "content": {
+                      "type": "PATTERN",
+                      "value": "[Ii][Ff]"
+                    }
+                  },
+                  "named": true,
+                  "value": "pn_prefix"
+                },
+                {
+                  "type": "ALIAS",
+                  "content": {
+                    "type": "TOKEN",
+                    "content": {
+                      "type": "PATTERN",
+                      "value": "[Ii][Rr][Ii]"
+                    }
+                  },
+                  "named": true,
+                  "value": "pn_prefix"
+                },
+                {
+                  "type": "ALIAS",
+                  "content": {
+                    "type": "TOKEN",
+                    "content": {
+                      "type": "PATTERN",
+                      "value": "[Ii][Ss][Bb][Ll][Aa][Nn][Kk]"
+                    }
+                  },
+                  "named": true,
+                  "value": "pn_prefix"
+                },
+                {
+                  "type": "ALIAS",
+                  "content": {
+                    "type": "TOKEN",
+                    "content": {
+                      "type": "PATTERN",
+                      "value": "[Ii][Ss][Ii][Rr][Ii]"
+                    }
+                  },
+                  "named": true,
+                  "value": "pn_prefix"
+                },
+                {
+                  "type": "ALIAS",
+                  "content": {
+                    "type": "TOKEN",
+                    "content": {
+                      "type": "PATTERN",
+                      "value": "[Ii][Ss][Ll][Ii][Tt][Ee][Rr][Aa][Ll]"
+                    }
+                  },
+                  "named": true,
+                  "value": "pn_prefix"
+                },
+                {
+                  "type": "ALIAS",
+                  "content": {
+                    "type": "TOKEN",
+                    "content": {
+                      "type": "PATTERN",
+                      "value": "[Ii][Ss][Nn][Uu][Mm][Ee][Rr][Ii][Cc]"
+                    }
+                  },
+                  "named": true,
+                  "value": "pn_prefix"
+                },
+                {
+                  "type": "ALIAS",
+                  "content": {
+                    "type": "TOKEN",
+                    "content": {
+                      "type": "PATTERN",
+                      "value": "[Ii][Ss][Uu][Rr][Ii]"
+                    }
+                  },
+                  "named": true,
+                  "value": "pn_prefix"
+                },
+                {
+                  "type": "ALIAS",
+                  "content": {
+                    "type": "TOKEN",
+                    "content": {
+                      "type": "PATTERN",
+                      "value": "[Ll][Aa][Nn][Gg]"
+                    }
+                  },
+                  "named": true,
+                  "value": "pn_prefix"
+                },
+                {
+                  "type": "ALIAS",
+                  "content": {
+                    "type": "TOKEN",
+                    "content": {
+                      "type": "PATTERN",
+                      "value": "[Ll][Aa][Nn][Gg][Mm][Aa][Tt][Cc][Hh][Ee][Ss]"
+                    }
+                  },
+                  "named": true,
+                  "value": "pn_prefix"
+                },
+                {
+                  "type": "ALIAS",
+                  "content": {
+                    "type": "TOKEN",
+                    "content": {
+                      "type": "PATTERN",
+                      "value": "[Ll][Cc][Aa][Ss][Ee]"
+                    }
+                  },
+                  "named": true,
+                  "value": "pn_prefix"
+                },
+                {
+                  "type": "ALIAS",
+                  "content": {
+                    "type": "TOKEN",
+                    "content": {
+                      "type": "PATTERN",
+                      "value": "[Mm][Aa][Xx]"
+                    }
+                  },
+                  "named": true,
+                  "value": "pn_prefix"
+                },
+                {
+                  "type": "ALIAS",
+                  "content": {
+                    "type": "TOKEN",
+                    "content": {
+                      "type": "PATTERN",
+                      "value": "[Mm][Dd][55]"
+                    }
+                  },
+                  "named": true,
+                  "value": "pn_prefix"
+                },
+                {
+                  "type": "ALIAS",
+                  "content": {
+                    "type": "TOKEN",
+                    "content": {
+                      "type": "PATTERN",
+                      "value": "[Mm][Ii][Nn]"
+                    }
+                  },
+                  "named": true,
+                  "value": "pn_prefix"
+                },
+                {
+                  "type": "ALIAS",
+                  "content": {
+                    "type": "TOKEN",
+                    "content": {
+                      "type": "PATTERN",
+                      "value": "[Mm][Ii][Nn][Uu][Tt][Ee][Ss]"
+                    }
+                  },
+                  "named": true,
+                  "value": "pn_prefix"
+                },
+                {
+                  "type": "ALIAS",
+                  "content": {
+                    "type": "TOKEN",
+                    "content": {
+                      "type": "PATTERN",
+                      "value": "[Mm][Oo][Nn][Tt][Hh]"
+                    }
+                  },
+                  "named": true,
+                  "value": "pn_prefix"
+                },
+                {
+                  "type": "ALIAS",
+                  "content": {
+                    "type": "TOKEN",
+                    "content": {
+                      "type": "PATTERN",
+                      "value": "[Nn][Oo][Tt]"
+                    }
+                  },
+                  "named": true,
+                  "value": "pn_prefix"
+                },
+                {
+                  "type": "ALIAS",
+                  "content": {
+                    "type": "TOKEN",
+                    "content": {
+                      "type": "PATTERN",
+                      "value": "[Nn][Oo][Ww]"
+                    }
+                  },
+                  "named": true,
+                  "value": "pn_prefix"
+                },
+                {
+                  "type": "ALIAS",
+                  "content": {
+                    "type": "TOKEN",
+                    "content": {
+                      "type": "PATTERN",
+                      "value": "[Rr][Aa][Nn][Dd]"
+                    }
+                  },
+                  "named": true,
+                  "value": "pn_prefix"
+                },
+                {
+                  "type": "ALIAS",
+                  "content": {
+                    "type": "TOKEN",
+                    "content": {
+                      "type": "PATTERN",
+                      "value": "[Rr][Ee][Gg][Ee][Xx]"
+                    }
+                  },
+                  "named": true,
+                  "value": "pn_prefix"
+                },
+                {
+                  "type": "ALIAS",
+                  "content": {
+                    "type": "TOKEN",
+                    "content": {
+                      "type": "PATTERN",
+                      "value": "[Rr][Ee][Pp][Ll][Aa][Cc][Ee]"
+                    }
+                  },
+                  "named": true,
+                  "value": "pn_prefix"
+                },
+                {
+                  "type": "ALIAS",
+                  "content": {
+                    "type": "TOKEN",
+                    "content": {
+                      "type": "PATTERN",
+                      "value": "[Rr][Oo][Uu][Nn][Dd]"
+                    }
+                  },
+                  "named": true,
+                  "value": "pn_prefix"
+                },
+                {
+                  "type": "ALIAS",
+                  "content": {
+                    "type": "TOKEN",
+                    "content": {
+                      "type": "PATTERN",
+                      "value": "[Ss][Aa][Mm][Pp][Ll][Ee]"
+                    }
+                  },
+                  "named": true,
+                  "value": "pn_prefix"
+                },
+                {
+                  "type": "ALIAS",
+                  "content": {
+                    "type": "TOKEN",
+                    "content": {
+                      "type": "PATTERN",
+                      "value": "[Ss][Aa][Mm][Ee][Tt][Ee][Rr][Mm]"
+                    }
+                  },
+                  "named": true,
+                  "value": "pn_prefix"
+                },
+                {
+                  "type": "ALIAS",
+                  "content": {
+                    "type": "TOKEN",
+                    "content": {
+                      "type": "PATTERN",
+                      "value": "[Ss][Ee][Cc][Oo][Nn][Dd][Ss]"
+                    }
+                  },
+                  "named": true,
+                  "value": "pn_prefix"
+                },
+                {
+                  "type": "ALIAS",
+                  "content": {
+                    "type": "TOKEN",
+                    "content": {
+                      "type": "PATTERN",
+                      "value": "[Ss][Hh][Aa][11]"
+                    }
+                  },
+                  "named": true,
+                  "value": "pn_prefix"
+                },
+                {
+                  "type": "ALIAS",
+                  "content": {
+                    "type": "TOKEN",
+                    "content": {
+                      "type": "PATTERN",
+                      "value": "[Ss][Hh][Aa][22][55][66]"
+                    }
+                  },
+                  "named": true,
+                  "value": "pn_prefix"
+                },
+                {
+                  "type": "ALIAS",
+                  "content": {
+                    "type": "TOKEN",
+                    "content": {
+                      "type": "PATTERN",
+                      "value": "[Ss][Hh][Aa][33][88][44]"
+                    }
+                  },
+                  "named": true,
+                  "value": "pn_prefix"
+                },
+                {
+                  "type": "ALIAS",
+                  "content": {
+                    "type": "TOKEN",
+                    "content": {
+                      "type": "PATTERN",
+                      "value": "[Ss][Hh][Aa][55][11][22]"
+                    }
+                  },
+                  "named": true,
+                  "value": "pn_prefix"
+                },
+                {
+                  "type": "ALIAS",
+                  "content": {
+                    "type": "TOKEN",
+                    "content": {
+                      "type": "PATTERN",
+                      "value": "[Ss][Tt][Rr]"
+                    }
+                  },
+                  "named": true,
+                  "value": "pn_prefix"
+                },
+                {
+                  "type": "ALIAS",
+                  "content": {
+                    "type": "TOKEN",
+                    "content": {
+                      "type": "PATTERN",
+                      "value": "[Ss][Tt][Rr][Aa][Ff][Tt][Ee][Rr]"
+                    }
+                  },
+                  "named": true,
+                  "value": "pn_prefix"
+                },
+                {
+                  "type": "ALIAS",
+                  "content": {
+                    "type": "TOKEN",
+                    "content": {
+                      "type": "PATTERN",
+                      "value": "[Ss][Tt][Rr][Bb][Ee][Ff][Oo][Rr][Ee]"
+                    }
+                  },
+                  "named": true,
+                  "value": "pn_prefix"
+                },
+                {
+                  "type": "ALIAS",
+                  "content": {
+                    "type": "TOKEN",
+                    "content": {
+                      "type": "PATTERN",
+                      "value": "[Ss][Tt][Rr][Dd][Tt]"
+                    }
+                  },
+                  "named": true,
+                  "value": "pn_prefix"
+                },
+                {
+                  "type": "ALIAS",
+                  "content": {
+                    "type": "TOKEN",
+                    "content": {
+                      "type": "PATTERN",
+                      "value": "[Ss][Tt][Rr][Ee][Nn][Dd][Ss]"
+                    }
+                  },
+                  "named": true,
+                  "value": "pn_prefix"
+                },
+                {
+                  "type": "ALIAS",
+                  "content": {
+                    "type": "TOKEN",
+                    "content": {
+                      "type": "PATTERN",
+                      "value": "[Ss][Tt][Rr][Ll][Aa][Nn][Gg]"
+                    }
+                  },
+                  "named": true,
+                  "value": "pn_prefix"
+                },
+                {
+                  "type": "ALIAS",
+                  "content": {
+                    "type": "TOKEN",
+                    "content": {
+                      "type": "PATTERN",
+                      "value": "[Ss][Tt][Rr][Ll][Ee][Nn]"
+                    }
+                  },
+                  "named": true,
+                  "value": "pn_prefix"
+                },
+                {
+                  "type": "ALIAS",
+                  "content": {
+                    "type": "TOKEN",
+                    "content": {
+                      "type": "PATTERN",
+                      "value": "[Ss][Tt][Rr][Ss][Tt][Aa][Rr][Tt][Ss]"
+                    }
+                  },
+                  "named": true,
+                  "value": "pn_prefix"
+                },
+                {
+                  "type": "ALIAS",
+                  "content": {
+                    "type": "TOKEN",
+                    "content": {
+                      "type": "PATTERN",
+                      "value": "[Ss][Tt][Rr][Uu][Uu][Ii][Dd]"
+                    }
+                  },
+                  "named": true,
+                  "value": "pn_prefix"
+                },
+                {
+                  "type": "ALIAS",
+                  "content": {
+                    "type": "TOKEN",
+                    "content": {
+                      "type": "PATTERN",
+                      "value": "[Ss][Uu][Bb][Ss][Tt][Rr]"
+                    }
+                  },
+                  "named": true,
+                  "value": "pn_prefix"
+                },
+                {
+                  "type": "ALIAS",
+                  "content": {
+                    "type": "TOKEN",
+                    "content": {
+                      "type": "PATTERN",
+                      "value": "[Ss][Uu][Mm]"
+                    }
+                  },
+                  "named": true,
+                  "value": "pn_prefix"
+                },
+                {
+                  "type": "ALIAS",
+                  "content": {
+                    "type": "TOKEN",
+                    "content": {
+                      "type": "PATTERN",
+                      "value": "[Tt][Ii][Mm][Ee][Zz][Oo][Nn][Ee]"
+                    }
+                  },
+                  "named": true,
+                  "value": "pn_prefix"
+                },
+                {
+                  "type": "ALIAS",
+                  "content": {
+                    "type": "TOKEN",
+                    "content": {
+                      "type": "PATTERN",
+                      "value": "[Tt][Zz]"
+                    }
+                  },
+                  "named": true,
+                  "value": "pn_prefix"
+                },
+                {
+                  "type": "ALIAS",
+                  "content": {
+                    "type": "TOKEN",
+                    "content": {
+                      "type": "PATTERN",
+                      "value": "[Uu][Cc][Aa][Ss][Ee]"
+                    }
+                  },
+                  "named": true,
+                  "value": "pn_prefix"
+                },
+                {
+                  "type": "ALIAS",
+                  "content": {
+                    "type": "TOKEN",
+                    "content": {
+                      "type": "PATTERN",
+                      "value": "[Uu][Rr][Ii]"
+                    }
+                  },
+                  "named": true,
+                  "value": "pn_prefix"
+                },
+                {
+                  "type": "ALIAS",
+                  "content": {
+                    "type": "TOKEN",
+                    "content": {
+                      "type": "PATTERN",
+                      "value": "[Uu][Uu][Ii][Dd]"
+                    }
+                  },
+                  "named": true,
+                  "value": "pn_prefix"
+                },
+                {
+                  "type": "ALIAS",
+                  "content": {
+                    "type": "TOKEN",
+                    "content": {
+                      "type": "PATTERN",
+                      "value": "[Yy][Ee][Aa][Rr]"
+                    }
+                  },
+                  "named": true,
+                  "value": "pn_prefix"
+                }
+              ]
             },
             {
               "type": "BLANK"
