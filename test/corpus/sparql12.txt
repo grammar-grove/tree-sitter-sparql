@@ -1,0 +1,124 @@
+==================
+Triple terms, reified triples, reifiers and annotations
+==================
+PREFIX : <http://example.org/>
+SELECT * {
+  << ?s :p ?o ~ :r >> :q <<( :a :b :c )>> .
+  :s :p :o ~ ?r {| :since 2020 |} .
+  BIND(TRIPLE(?s, :p, ?o) AS ?t)
+}
+
+---
+
+(unit
+  (prologue
+    (prefix_declaration
+      (namespace)
+      (iri_reference)))
+  (select_query
+    (select_clause)
+    (where_clause
+      (group_graph_pattern
+        (triples_block
+          (triples_same_subject
+            (reified_triple
+              (var)
+              (prefixed_name
+                (namespace)
+                (pn_local))
+              (var)
+              (reifier
+                (prefixed_name
+                  (namespace)
+                  (pn_local))))
+            (property_list
+              (property
+                (path_element
+                  (prefixed_name
+                    (namespace)
+                    (pn_local)))
+                (object_list
+                  (triple_term
+                    (prefixed_name
+                      (namespace)
+                      (pn_local))
+                    (prefixed_name
+                      (namespace)
+                      (pn_local))
+                    (prefixed_name
+                      (namespace)
+                      (pn_local)))))))
+          (triples_same_subject
+            (prefixed_name
+              (namespace)
+              (pn_local))
+            (property_list
+              (property
+                (path_element
+                  (prefixed_name
+                    (namespace)
+                    (pn_local)))
+                (object_list
+                  (prefixed_name
+                    (namespace)
+                    (pn_local))
+                  (reifier
+                    (var))
+                  (annotation
+                    (property_list
+                      (property
+                        (path_element
+                          (prefixed_name
+                            (namespace)
+                            (pn_local)))
+                        (object_list
+                          (integer))))))))))
+        (bind
+          (build_in_function
+            (var)
+            (prefixed_name
+              (namespace)
+              (pn_local))
+            (var))
+          (var))))))
+
+==================
+Version declaration, base direction and double negation
+==================
+VERSION "1.2"
+SELECT * { BIND(!!LANGDIR("a"@ar--rtl) AS ?d) }
+
+---
+
+(unit
+  (prologue
+    (version_declaration
+      (string)))
+  (select_query
+    (select_clause)
+    (where_clause
+      (group_graph_pattern
+        (bind
+          (unary_expression
+            (unary_expression
+              (build_in_function
+                (bracketted_expression
+                  (rdf_literal
+                    (string)
+                    (lang_tag))))))
+          (var))))))
+
+==================
+Empty construct templates
+==================
+CONSTRUCT {} WHERE {}
+CONSTRUCT WHERE {}
+
+---
+
+(unit
+  (construct_query
+    (construct_template)
+    (where_clause
+      (group_graph_pattern)))
+  (construct_query))

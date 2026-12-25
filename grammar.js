@@ -123,6 +123,16 @@ const BUILT_IN_NAMES = [
   "URI",
   "UUID",
   "YEAR",
+  // SPARQL 1.2
+  "hasLANG",
+  "hasLANGDIR",
+  "isTRIPLE",
+  "LANGDIR",
+  "OBJECT",
+  "PREDICATE",
+  "STRLANGDIR",
+  "SUBJECT",
+  "TRIPLE",
 ];
 
 function anyCase(word) {
@@ -190,7 +200,11 @@ module.exports = grammar({
       ),
 
     // [4]
-    prologue: ($) => repeat1(choice($.base_declaration, $.prefix_declaration)),
+    prologue: ($) => repeat1(choice($.base_declaration, $.prefix_declaration, $.version_declaration)),
+
+    // SPARQL 1.2 [8]
+    // The blank is part of the keyword, so that `version:` stays usable as a prefix.
+    version_declaration: ($) => seq(alias(token(seq(/[Vv][Ee][Rr][Ss][Ii][Oo][Nn]/, /\s+/)), "VERSION"), $.string),
 
     // [5]
     base_declaration: ($) => seq("BASE".toCaseInsensitiv(), $.iri_reference),
@@ -230,7 +244,7 @@ module.exports = grammar({
             repeat($.dataset_clause),
             "WHERE".toCaseInsensitiv(),
             "{",
-            $.triples_template,
+            optional($.triples_template),
             "}",
             optional($.solution_modifier),
           ),
@@ -488,7 +502,7 @@ module.exports = grammar({
 
     // [65]
     _data_block_value: ($) =>
-      choice($._iri, $.rdf_literal, $._numeric_literal, $.boolean_literal, "UNDEF".toCaseInsensitiv()),
+      choice($._iri, $.rdf_literal, $._numeric_literal, $.boolean_literal, $.triple_term, "UNDEF".toCaseInsensitiv()),
 
     // [66]
     minus_graph_pattern: ($) => seq("MINUS".toCaseInsensitiv(), $.group_graph_pattern),
@@ -517,7 +531,7 @@ module.exports = grammar({
     expression_list: ($) => choice($.nil, seq("(", $._expression, repeat(seq(",", $._expression)), ")")),
 
     // [73]
-    construct_template: ($) => seq("{", $.construct_triples, "}"),
+    construct_template: ($) => seq("{", optional($.construct_triples), "}"),
 
     // [74]
     construct_triples: ($) => seq($.triples_same_subject, repeat(seq(".", $.triples_same_subject)), optional(".")),
@@ -525,7 +539,11 @@ module.exports = grammar({
     // [75]
     // [76]
     triples_same_subject: ($) =>
-      choice(seq($._var_or_term, $.property_list), seq($._triples_node, optional($.property_list))),
+      choice(
+        seq($._var_or_term, $.property_list),
+        seq($._triples_node, optional($.property_list)),
+        seq($.reified_triple, optional($.property_list)),
+      ),
 
     // [77]
     property_list: ($) => seq($.property, repeat(seq(";", optional($.property)))),
@@ -538,7 +556,9 @@ module.exports = grammar({
 
     // [79]
     // [80]
-    object_list: ($) => seq($._graph_node, repeat(seq(",", $._graph_node))),
+    object_list: ($) => seq($._object, repeat(seq(",", $._object))),
+
+    _object: ($) => seq($._graph_node, repeat(choice($.reifier, $.annotation))),
 
     // [81]
     // [82]
@@ -546,6 +566,7 @@ module.exports = grammar({
       choice(
         seq(field("subject", $._var_or_term), alias($.property_list_path, $.property_list)),
         seq($._triples_node_path, optional(alias($.property_list_path, $.property_list))),
+        seq(field("subject", $.reified_triple), optional(alias($.property_list_path, $.property_list))),
       ),
 
     // [83]
@@ -563,7 +584,22 @@ module.exports = grammar({
 
     // [86]
     // [87]
-    object_list_path: ($) => seq($._graph_node_path, repeat(seq(",", $._graph_node_path))),
+    object_list_path: ($) => seq($._object_path, repeat(seq(",", $._object_path))),
+
+    _object_path: ($) => seq($._graph_node_path, repeat(choice($.reifier, alias($.annotation_path, $.annotation)))),
+
+    // SPARQL 1.2: reifiers, annotations, reified triples and triple terms
+    reifier: ($) => prec.right(seq("~", optional(choice($.var, $._iri, $._blank_node)))),
+
+    annotation: ($) => seq("{|", $.property_list, "|}"),
+
+    annotation_path: ($) => seq("{|", alias($.property_list_path, $.property_list), "|}"),
+
+    reified_triple: ($) => seq("<<", $._reifiable_term, $._predicate, $._reifiable_term, optional($.reifier), ">>"),
+
+    _reifiable_term: ($) => choice($._var_or_term, $.reified_triple),
+
+    triple_term: ($) => seq("<<(", $._var_or_term, $._predicate, $._var_or_term, ")>>"),
 
     // [88 - 92]
     _path: ($) => choice($.path_element, $.binary_path),
@@ -614,10 +650,10 @@ module.exports = grammar({
     collection_path: ($) => seq("(", repeat1($._graph_node_path), ")"),
 
     // [104]
-    _graph_node: ($) => choice($._var_or_term, $._triples_node),
+    _graph_node: ($) => choice($._var_or_term, $._triples_node, $.reified_triple),
 
     // [105]
-    _graph_node_path: ($) => choice($._var_or_term, $._triples_node_path),
+    _graph_node_path: ($) => choice($._var_or_term, $._triples_node_path, $.reified_triple),
 
     // [106]
     _var_or_term: ($) => choice($.var, $._graph_term),
@@ -636,7 +672,8 @@ module.exports = grammar({
       ),
 
     // [109]
-    _graph_term: ($) => choice($._iri, $.rdf_literal, $._numeric_literal, $.boolean_literal, $._blank_node, $.nil),
+    _graph_term: ($) =>
+      choice($._iri, $.rdf_literal, $._numeric_literal, $.boolean_literal, $._blank_node, $.nil, $.triple_term),
 
     _expression: ($) => choice($._primary_expression, $.unary_expression, $.binary_expression),
 
@@ -664,7 +701,11 @@ module.exports = grammar({
 
     // [118]
     unary_expression: ($) =>
-      choice(seq("!", $._primary_expression), seq("+", $._primary_expression), seq("-", $._primary_expression)),
+      choice(
+        seq("!", choice($._primary_expression, $.unary_expression)),
+        seq("+", $._primary_expression),
+        seq("-", $._primary_expression),
+      ),
 
     // [119]
     _primary_expression: ($) =>
@@ -676,6 +717,7 @@ module.exports = grammar({
         $._numeric_literal,
         $.boolean_literal,
         $.var,
+        $.triple_term,
       ),
 
     // [120]
@@ -699,6 +741,7 @@ module.exports = grammar({
         $._unary_build_in_function,
         $._binary_build_in_function,
         $._variadic_build_in_function,
+        $._ternary_build_in_function,
         seq("BOUND".toCaseInsensitiv(), field("arguments", seq("(", $.var, ")"))),
         seq("BNODE".toCaseInsensitiv(), field("arguments", choice($.bracketted_expression, $.nil))),
         seq(
@@ -745,6 +788,13 @@ module.exports = grammar({
             "isLITERAL",
             "isNUMERIC",
             "isURI",
+            "hasLANG",
+            "hasLANGDIR",
+            "isTRIPLE",
+            "LANGDIR",
+            "OBJECT",
+            "PREDICATE",
+            "SUBJECT",
           ].map((i) => i.toCaseInsensitiv()),
         ),
         field("arguments", $.bracketted_expression),
@@ -766,6 +816,12 @@ module.exports = grammar({
           ].map((i) => i.toCaseInsensitiv()),
         ),
         field("arguments", seq("(", $._expression, ",", $._expression, ")")),
+      ),
+
+    _ternary_build_in_function: ($) =>
+      seq(
+        choice(...["STRLANGDIR", "TRIPLE"].map((i) => i.toCaseInsensitiv())),
+        field("arguments", seq("(", $._expression, ",", $._expression, ",", $._expression, ")")),
       ),
 
     _variadic_build_in_function: ($) =>
@@ -873,7 +929,8 @@ module.exports = grammar({
       ),
 
     // [145]
-    lang_tag: ($) => token(seq("@", /[a-zA-Z]+/, repeat(seq("-", /[a-zA-Z0-9]+/)))),
+    // With the optional base direction of SPARQL 1.2
+    lang_tag: ($) => token(seq("@", /[a-zA-Z]+/, repeat(seq("-", /[a-zA-Z0-9]+/)), optional(seq("--", /[a-zA-Z]+/)))),
 
     // [146]
     integer: ($) => token(/[+-]?[0-9]+/),

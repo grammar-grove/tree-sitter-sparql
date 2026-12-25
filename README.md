@@ -16,6 +16,16 @@ This grammar is consumed by [tree-sitter-language-pack](https://github.com/xberg
 pins it by commit. Versions are GitHub tags and releases; it is not published to any package registry. To release, raise
 `metadata.version` in `tree-sitter.json`: CI tags it once the checks pass on `main`.
 
+## Coverage and limitations
+
+SPARQL 1.1 Query and Update and the SPARQL 1.2 working draft (triple terms, reified triples, annotations, `VERSION`,
+base direction). Not parsed:
+
+- Property path quantifiers (`:p{2,4}`): dropped from the SPARQL 1.1 drafts before the recommendation.
+- Apache Jena ARQ extensions (`FOLD`, `UNFOLD`, `INSERT` without braces around data, and the like).
+- A predicate or object written with the prefix `a` (`?s a:p ?o`): the keyword `a` wins the lexer, since telling them
+  apart needs to see whether blanks follow it.
+
 ## Develop
 
 Install [mise](https://mise.jdx.dev) and a C compiler, then:
