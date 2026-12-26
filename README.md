@@ -23,7 +23,7 @@ base direction). Not parsed:
 
 - Property path quantifiers (`:p{2,4}`): dropped from the SPARQL 1.1 drafts before the recommendation.
 - Apache Jena ARQ extensions (`FOLD`, `UNFOLD`, `INSERT` without braces around data, and the like).
-- A predicate or object written with the prefix `a` (`?s a:p ?o`): the keyword `a` wins the lexer, since telling them
+- A predicate written with the prefix `a` (`?s a:p ?o`): the keyword `a` wins the lexer, since telling them
   apart needs to see whether blanks follow it.
 
 ## Develop
